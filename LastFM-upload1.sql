@@ -79,6 +79,12 @@ WHERE MBID IS NOT NULL
 ;
 GO
 
+-- Täcker MIN/MAX(TimePlayed) per låt utan sortering av hela Plays
+CREATE INDEX IX_Plays_TrackID_TimePlayed
+ON Plays (TrackID, TimePlayed)
+;
+GO
+
 -- Importera rådata
 -- Import av gammalt konto 1. Hämta din egen data på: https://lastfm.ghan.nl/export/
 BULK INSERT Staging
@@ -172,6 +178,7 @@ INNER JOIN Track AS t
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
 GROUP BY a.ArtistName
+ORDER BY [Number of plays] DESC
 ;
 
 -- Mina mest spelade album
@@ -185,6 +192,7 @@ INNER JOIN Album AS al
 INNER JOIN Artist AS a
     ON al.ArtistID=a.ArtistID
 GROUP BY al.AlbumName, a.ArtistName
+ORDER BY [Number of plays] DESC
 ;
 
 -- Mina mest spelade låtar
@@ -198,6 +206,7 @@ INNER JOIN Track AS t
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
 GROUP BY t.TrackName, a.ArtistName
+ORDER BY [Number of plays] DESC
 ;
 
 -- Första lyssnade låt
@@ -210,7 +219,8 @@ INNER JOIN Plays AS p
     ON t.TrackID=p.TrackID
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
-GROUP BY t.TrackName, a.ArtistName
+GROUP BY t.TrackID, t.TrackName, a.ArtistName
+ORDER BY [First Played]
 ;
 
 -- Senast lyssnade låt
@@ -223,7 +233,8 @@ INNER JOIN Plays AS p
     ON t.TrackID=p.TrackID
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
-GROUP BY t.TrackName, a.ArtistName
+GROUP BY t.TrackID, t.TrackName, a.ArtistName
+ORDER BY [Last Played] DESC
 ;
 
 -- Totalt antal lyssningar
@@ -248,7 +259,7 @@ INNER JOIN Artist AS a
 WHERE CAST(p.TimePlayed AS DATE) = CAST(DATEADD(YEAR,-20,GETUTCDATE()) AS DATE)
 ;
 
--- Slmupmässig låt det var mer än 5 år sedan jag lyssnade på sist
+-- Slumpmässig låt det var mer än 5 år sedan jag lyssnade på sist
 SELECT TOP 1
     t.TrackName AS [Track Name],
     a.ArtistName AS [Artist Name],
