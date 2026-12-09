@@ -1,5 +1,5 @@
--- sammanslagning av 2 befintliga konton i last.fm
--- mbid kommer matchas mot null, saknas mbid får den egen rad, även udda stavningar och annat konstigt kommer få egen rad i detta skede av projektet
+-- sammanslagning av 2 befintliga konton på last.fm
+-- Artister matchas på namn. MBID sparas om det finns, och namn utan MBID får samma rad som övriga rader med samma namn.
 -- UTS är inte unikt, Last.fm innehåller dubbelregistreringar, och kan därför inte användas som unik identifierare. 
 
 USE master;
@@ -106,12 +106,12 @@ GO
 
 -- Korrigera felaktig data
 UPDATE Staging
-    SET artist=''
-    WHERE artist=''
+    SET artist='Fyll i korrekt artist'
+    WHERE artist='Fyll i felaktig artist'
 
 UPDATE Staging
-    SET artist=''
-    WHERE artist='' OR artist=''
+    SET artist='Fyll i korrekt artist'
+    WHERE artist='Fyll i felaktig artist 1' OR artist='Fyll i felaktig artist 2'
 
 -- Fyll tabellerna med data från Staging
 INSERT INTO Artist(ArtistName, MBID)
@@ -288,5 +288,5 @@ SELECT
 FROM dbo.vw_ListensPerYear
 WHERE [Artist Rank]<=3
 ORDER BY [Year];
-
+*/
 
