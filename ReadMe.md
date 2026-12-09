@@ -24,6 +24,7 @@ Plays  (PlayID, UTS, TimePlayed, TrackID, AlbumID)
 ```
 
 | Tabell | Antal rader |
+|---|---|
 | Artist| 3583 |
 | Album | 8 489 |
 | Track | 25 882 |
