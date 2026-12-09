@@ -79,6 +79,12 @@ WHERE MBID IS NOT NULL
 ;
 GO
 
+-- Täcker MIN/MAX(TimePlayed) per låt utan sortering av hela Plays
+CREATE INDEX IX_Plays_TrackID_TimePlayed
+ON Plays (TrackID, TimePlayed)
+;
+GO
+
 -- Importera rådata
 -- Import av gammalt konto 1. Hämta din egen data på: https://lastfm.ghan.nl/export/
 BULK INSERT Staging
@@ -210,7 +216,7 @@ INNER JOIN Plays AS p
     ON t.TrackID=p.TrackID
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
-GROUP BY t.TrackName, a.ArtistName
+GROUP BY t.TrackID, t.TrackName, a.ArtistName
 ORDER BY [First Played]
 ;
 
@@ -224,7 +230,7 @@ INNER JOIN Plays AS p
     ON t.TrackID=p.TrackID
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
-GROUP BY t.TrackName, a.ArtistName
+GROUP BY t.TrackID, t.TrackName, a.ArtistName
 ORDER BY [Last Played] DESC
 ;
 
