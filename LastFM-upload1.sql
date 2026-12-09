@@ -211,6 +211,7 @@ INNER JOIN Plays AS p
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
 GROUP BY t.TrackName, a.ArtistName
+ORDER BY [First Played]
 ;
 
 -- Senast lyssnade låt
@@ -224,6 +225,7 @@ INNER JOIN Plays AS p
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
 GROUP BY t.TrackName, a.ArtistName
+ORDER BY [Last Played] DESC
 ;
 
 -- Totalt antal lyssningar
