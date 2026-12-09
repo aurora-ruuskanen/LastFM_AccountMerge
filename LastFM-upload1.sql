@@ -259,7 +259,7 @@ INNER JOIN Artist AS a
 WHERE CAST(p.TimePlayed AS DATE) = CAST(DATEADD(YEAR,-20,GETUTCDATE()) AS DATE)
 ;
 
--- Slmupmässig låt det var mer än 5 år sedan jag lyssnade på sist
+-- Slumpmässig låt det var mer än 5 år sedan jag lyssnade på sist
 SELECT TOP 1
     t.TrackName AS [Track Name],
     a.ArtistName AS [Artist Name],
