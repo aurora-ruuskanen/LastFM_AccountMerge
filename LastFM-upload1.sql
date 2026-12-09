@@ -178,6 +178,7 @@ INNER JOIN Track AS t
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
 GROUP BY a.ArtistName
+ORDER BY [Number of plays] DESC
 ;
 
 -- Mina mest spelade album
@@ -191,6 +192,7 @@ INNER JOIN Album AS al
 INNER JOIN Artist AS a
     ON al.ArtistID=a.ArtistID
 GROUP BY al.AlbumName, a.ArtistName
+ORDER BY [Number of plays] DESC
 ;
 
 -- Mina mest spelade låtar
@@ -204,6 +206,7 @@ INNER JOIN Track AS t
 INNER JOIN Artist AS a
     ON t.ArtistID=a.ArtistID
 GROUP BY t.TrackName, a.ArtistName
+ORDER BY [Number of plays] DESC
 ;
 
 -- Första lyssnade låt
