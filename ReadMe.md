@@ -70,13 +70,14 @@ Efter varje steg kontrollerades radantalet mot förväntat antal.
 
 ## Köra projektet
 
-1. Ändra sökvägarna till CSV-filerna i `BULK INSERT`-satserna.
-2. Kör skriptet i SQL Server Management Studio. Det kör följande i ordning:
+1. Använd filen LastFM-upload1.sql
+2. Ändra sökvägarna till CSV-filerna i `BULK INSERT`-satserna.
+3. Kör skriptet i SQL Server Management Studio. Det kör följande i ordning:
    - tar bort databasen `LastFM` om den finns, och skapar den på nytt
    - skapar tabeller och index
    - läser in båda CSV-filerna till `Staging`
    - fyller `Artist`, `Album`, `Track` och `Plays`
-3. Kontrollera radantalen mot tabellen ovan.
+4. Kontrollera radantalen mot tabellen ovan.
 
 **Varning:** skriptet raderar en befintlig databas som heter `LastFM` och
 skapar den på nytt. Har du en annan databas med det namnet, byt namn i
